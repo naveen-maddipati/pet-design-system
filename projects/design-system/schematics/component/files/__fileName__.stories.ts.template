@@ -1,0 +1,198 @@
+import type { Meta, StoryObj } from '@storybook/angular';
+import { <%= className %> } from './<%= fileName %>.component';
+
+/**
+ * <%= classify(name) %> Component Stories
+ * 
+ * This file demonstrates all the variations and states of the <%= classify(name) %> component.
+ * 
+ * Design System Documentation:
+ * - Shows all available variants: <%= variantList.join(', ') %>
+ * - Shows all available sizes: <%= sizeList.join(', ') %>
+ * - Demonstrates accessibility features
+ * - Provides usage examples
+ */
+
+const meta: Meta<<%= className %>> = {
+  title: 'Design System/<%= classify(name) %>',
+  component: <%= className %>,
+  parameters: {
+    layout: 'centered',
+    docs: {
+      description: {
+        component: `
+# <%= classify(name) %> Component
+
+A <%= componentType %> component built with design system principles.
+
+## Features
+- Design token integration
+- Multiple variants and sizes
+- Accessibility support
+- Responsive design
+
+## Usage
+\`\`\`html
+<<%= selector %> variant="<%= variantList[0] %>" size="<%= sizeList[1] || sizeList[0] %>">
+  Content here
+</<%= selector %>>
+\`\`\`
+        `
+      }
+    }
+  },
+  tags: ['autodocs'],
+  argTypes: {
+    variant: {
+      control: { type: 'select' },
+      options: ['<%= variantList.join("', '") %>'],
+      description: 'Visual variant of the component'
+    },
+    size: {
+      control: { type: 'select' },
+      options: ['<%= sizeList.join("', '") %>'],
+      description: 'Size of the component'
+    },
+    disabled: {
+      control: { type: 'boolean' },
+      description: 'Disable the component'
+    },
+<% if (componentType === 'form-control') { %>
+    value: {
+      control: { type: 'text' },
+      description: 'Value of the form control'
+    },
+<% } %>
+    ariaLabel: {
+      control: { type: 'text' },
+      description: 'Accessibility label'
+    }
+  },
+};
+
+export default meta;
+type Story = StoryObj<<%= className %>>;
+
+// Default story
+export const Default: Story = {
+  args: {
+    variant: '<%= variantList[0] %>',
+    size: '<%= sizeList[1] || sizeList[0] %>',
+    disabled: false,
+  },
+  render: (args) => ({
+    props: args,
+    template: `
+      <<%= selector %> 
+        [variant]="variant"
+        [size]="size" 
+        [disabled]="disabled"
+        [ariaLabel]="ariaLabel">
+        <%= classify(name) %> Content
+      </<%= selector %>>
+    `,
+  }),
+};
+
+// Variant showcase
+<% variantList.forEach((variant) => { %>
+export const <%= classify(variant) %>: Story = {
+  args: {
+    variant: '<%= variant %>',
+    size: '<%= sizeList[1] || sizeList[0] %>',
+  },
+  render: (args) => ({
+    props: args,
+    template: `
+      <<%= selector %> 
+        [variant]="variant"
+        [size]="size">
+        <%= classify(variant) %> <%= classify(name) %>
+      </<%= selector %>>
+    `,
+  }),
+};
+<% }); %>
+
+// Size showcase
+<% sizeList.forEach((size) => { %>
+export const <%= classify(size) %>Size: Story = {
+  args: {
+    variant: '<%= variantList[0] %>',
+    size: '<%= size %>',
+  },
+  render: (args) => ({
+    props: args,
+    template: `
+      <<%= selector %> 
+        [variant]="variant"
+        [size]="size">
+        <%= classify(size) %> Size
+      </<%= selector %>>
+    `,
+  }),
+};
+<% }); %>
+
+// State showcase
+export const Disabled: Story = {
+  args: {
+    variant: '<%= variantList[0] %>',
+    size: '<%= sizeList[1] || sizeList[0] %>',
+    disabled: true,
+  },
+  render: (args) => ({
+    props: args,
+    template: `
+      <<%= selector %> 
+        [variant]="variant"
+        [size]="size"
+        [disabled]="disabled">
+        Disabled State
+      </<%= selector %>>
+    `,
+  }),
+};
+
+// Playground for testing
+export const Playground: Story = {
+  args: {
+    variant: '<%= variantList[0] %>',
+    size: '<%= sizeList[1] || sizeList[0] %>',
+    disabled: false,
+    ariaLabel: 'Interactive <%= classify(name) %>',
+  },
+  render: (args) => ({
+    props: args,
+    template: `
+      <<%= selector %> 
+        [variant]="variant"
+        [size]="size"
+        [disabled]="disabled"
+        [ariaLabel]="ariaLabel"
+        (clicked)="onClicked($event)">
+        Playground <%= classify(name) %>
+      </<%= selector %>>
+    `,
+  }),
+};
+
+// All variants and sizes showcase
+export const AllVariations: Story = {
+  render: () => ({
+    template: `
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; padding: 16px;">
+        <% variantList.forEach((variant) => { %>
+          <% sizeList.forEach((size) => { %>
+            <div style="text-align: center;">
+              <h4><%= classify(variant) %> / <%= classify(size) %></h4>
+              <<%= selector %> variant="<%= variant %>" size="<%= size %>">
+                <%= classify(variant) %> <%= classify(size) %>
+              </<%= selector %>>
+            </div>
+          <% }); %>
+        <% }); %>
+      </div>
+    `,
+  }),
+};

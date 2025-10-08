@@ -1,3 +1,15 @@
+# 1. Navigate to project
+cd /Users/naveen.maddipati/Documents/Pet-Projects/pet-design-system
+
+# 2. Use correct Node version
+nvm use 20.19.0
+
+# 3. Start both servers (in separate terminals)
+npm start              # Terminal 1 - Main app
+npm run storybook      # Terminal 2 - Storybook
+
+***********************************************************
+
 # PetDesignSystem
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.2.

@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "id": "SchematicsDesignSystemComponent",
+  "title": "Design System Component Options Schema",
+  "type": "object",
+  "description": "Generates a new design system component with all necessary files and documentation",
+  "properties": {
+    "name": {
+      "description": "The name of the component",
+      "type": "string",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "x-prompt": "What name would you like to use for the component?"
+    },
+    "path": {
+      "type": "string",
+      "format": "path",
+      "description": "The path at which to create the component, relative to the workspace root.",
+      "visible": false,
+      "$default": {
+        "$source": "workingDirectory"
+      }
+    },
+    "project": {
+      "description": "The name of the project.",
+      "type": "string",
+      "$default": {
+        "$source": "projectName"
+      }
+    },
+    "withStories": {
+      "description": "Generate Storybook stories for the component",
+      "type": "boolean",
+      "default": true,
+      "x-prompt": "Would you like to generate Storybook stories?"
+    },
+    "withTests": {
+      "description": "Generate test files for the component",
+      "type": "boolean", 
+      "default": true,
+      "x-prompt": "Would you like to generate test files?"
+    },
+    "componentType": {
+      "description": "The type of component to generate",
+      "type": "string",
+      "enum": ["basic", "form-control", "layout", "data-display", "navigation", "feedback"],
+      "default": "basic",
+      "x-prompt": {
+        "message": "What type of component would you like to generate?",
+        "type": "list",
+        "items": [
+          { "value": "basic", "label": "Basic Component (button, badge, etc.)" },
+          { "value": "form-control", "label": "Form Control (input, select, etc.)" },
+          { "value": "layout", "label": "Layout Component (card, container, etc.)" },
+          { "value": "data-display", "label": "Data Display (table, list, etc.)" },
+          { "value": "navigation", "label": "Navigation (menu, tabs, etc.)" },
+          { "value": "feedback", "label": "Feedback (alert, toast, etc.)" }
+        ]
+      }
+    },
+    "variants": {
+      "description": "Component variants to generate (comma-separated)",
+      "type": "string",
+      "default": "primary,secondary",
+      "x-prompt": "What variants should this component support? (comma-separated)"
+    },
+    "sizes": {
+      "description": "Component sizes to generate (comma-separated)",
+      "type": "string", 
+      "default": "sm,md,lg",
+      "x-prompt": "What sizes should this component support? (comma-separated)"
+    },
+    "export": {
+      "description": "Whether to export the component from the library",
+      "type": "boolean",
+      "default": true
+    },
+    "standalone": {
+      "description": "Whether to create a standalone component",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": ["name"]
+}

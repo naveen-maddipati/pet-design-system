@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../node_modules/@angular-devkit/schematics/collection-schema.json",
+  "schematics": {
+    "component": {
+      "description": "Generate a design system component with all necessary files and documentation",
+      "factory": "./component/index#componentSchematic",
+      "schema": "./component/schema.json"
+    },
+    "page": {
+      "description": "Generate a page following design system patterns and best practices",
+      "factory": "./page/index#pageSchematic", 
+      "schema": "./page/schema.json"
+    },
+    "pattern": {
+      "description": "Generate a design pattern (layout, form, etc.) using design system components",
+      "factory": "./pattern/index#patternSchematic",
+      "schema": "./pattern/schema.json"
+    }
+  }
+}

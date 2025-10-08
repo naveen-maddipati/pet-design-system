@@ -1,0 +1,139 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { <%= className %> } from './<%= fileName %>.component';
+
+describe('<%= className %>', () => {
+  let component: <%= className %>;
+  let fixture: ComponentFixture<<%= className %>>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [<%= className %>]
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(<%= className %>);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  describe('Component Properties', () => {
+    it('should have default variant', () => {
+      expect(component.variant).toBe('<%= variantList[0] %>');
+    });
+
+    it('should have default size', () => {
+      expect(component.size).toBe('<%= sizeList[1] || sizeList[0] %>');
+    });
+
+    it('should not be disabled by default', () => {
+      expect(component.disabled).toBeFalsy();
+    });
+  });
+
+  describe('CSS Classes', () => {
+    it('should apply base CSS class', () => {
+      const compiled = fixture.nativeElement;
+      expect(compiled.classList).toContain('<%= dasherize(name) %>');
+    });
+
+    it('should apply variant class', () => {
+      component.variant = '<%= variantList[0] %>';
+      fixture.detectChanges();
+      
+      const compiled = fixture.nativeElement;
+      expect(compiled.classList).toContain('<%= dasherize(name) %>--<%= variantList[0] %>');
+    });
+
+    it('should apply size class', () => {
+      component.size = '<%= sizeList[0] %>';
+      fixture.detectChanges();
+      
+      const compiled = fixture.nativeElement;
+      expect(compiled.classList).toContain('<%= dasherize(name) %>--<%= sizeList[0] %>');
+    });
+
+    it('should apply disabled class when disabled', () => {
+      component.disabled = true;
+      fixture.detectChanges();
+      
+      const compiled = fixture.nativeElement;
+      expect(compiled.classList).toContain('<%= dasherize(name) %>--disabled');
+    });
+  });
+
+  describe('Event Handling', () => {
+    it('should emit clicked event when clicked', () => {
+      spyOn(component.clicked, 'emit');
+      
+      const event = new MouseEvent('click');
+      component.handleClick(event);
+      
+      expect(component.clicked.emit).toHaveBeenCalledWith(event);
+    });
+
+    it('should not emit clicked event when disabled', () => {
+      component.disabled = true;
+      spyOn(component.clicked, 'emit');
+      
+      const event = new MouseEvent('click');
+      component.handleClick(event);
+      
+      expect(component.clicked.emit).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('Accessibility', () => {
+    it('should set aria-label when provided', () => {
+      const ariaLabel = 'Test accessibility label';
+      component.ariaLabel = ariaLabel;
+      fixture.detectChanges();
+      
+      const compiled = fixture.nativeElement;
+      expect(compiled.getAttribute('aria-label')).toBe(ariaLabel);
+    });
+
+    it('should set disabled attribute when disabled', () => {
+      component.disabled = true;
+      fixture.detectChanges();
+      
+      const compiled = fixture.nativeElement;
+      expect(compiled.hasAttribute('disabled')).toBeTruthy();
+    });
+  });
+
+  describe('Focus Management', () => {
+    it('should handle focus state', () => {
+      component.onFocus();
+      expect(component['focused']()).toBeTruthy();
+      
+      component.onBlur();
+      expect(component['focused']()).toBeFalsy();
+    });
+  });
+<% if (componentType === 'form-control') { %>
+
+  describe('Form Control Behavior', () => {
+    it('should emit value changes', () => {
+      spyOn(component.valueChange, 'emit');
+      
+      const newValue = 'test value';
+      component.handleValueChange(newValue);
+      
+      expect(component.valueChange.emit).toHaveBeenCalledWith(newValue);
+    });
+
+    it('should not emit value changes when disabled', () => {
+      component.disabled = true;
+      spyOn(component.valueChange, 'emit');
+      
+      const newValue = 'test value';
+      component.handleValueChange(newValue);
+      
+      expect(component.valueChange.emit).not.toHaveBeenCalled();
+    });
+  });
+<% } %>
+});

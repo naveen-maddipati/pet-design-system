@@ -1,0 +1,12 @@
+/**
+ * Design System SCSS Variables
+ * 
+ * These SCSS variables mirror the TypeScript design tokens
+ * and can be used in component stylesheets.
+ */
+
+// Import all token modules
+@import 'tokens/colors';
+@import 'tokens/spacing'; 
+@import 'tokens/typography';
+@import 'tokens/breakpoints';

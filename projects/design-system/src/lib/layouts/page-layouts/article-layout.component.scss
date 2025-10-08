@@ -1,0 +1,194 @@
+/**
+ * Article Layout Component Styles
+ * 
+ * Specialized styles for article/blog post layouts.
+ * Optimized for reading experience and content hierarchy.
+ */
+
+@import '../../styles/index';
+
+.ds-article-header {
+  border-bottom: 1px solid var(--color-border-light);
+  padding-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.ds-article-main {
+  flex: 1;
+  min-height: 0; // Allow flex item to shrink
+}
+
+.ds-article-meta {
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-border-light);
+  
+  // Typography for meta information
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+.ds-article-content {
+  // Article typography using design tokens
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-primary);
+  
+  // Enhanced readability styles
+  max-width: 65ch; // Optimal reading line length
+  
+  // Spacing for content elements
+  > * + * {
+    margin-top: var(--spacing-md);
+  }
+  
+  // Headings within content
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-heading);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    line-height: var(--line-height-tight);
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-sm);
+    
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+  
+  h1 { font-size: var(--font-size-3xl); }
+  h2 { font-size: var(--font-size-2xl); }
+  h3 { font-size: var(--font-size-xl); }
+  h4 { font-size: var(--font-size-lg); }
+  h5 { font-size: var(--font-size-base); }
+  h6 { font-size: var(--font-size-sm); }
+  
+  // Paragraphs
+  p {
+    margin-bottom: var(--spacing-md);
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  // Lists
+  ul, ol {
+    margin-left: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    
+    li {
+      margin-bottom: var(--spacing-xs);
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+  
+  // Blockquotes
+  blockquote {
+    border-left: 4px solid var(--color-primary);
+    padding-left: var(--spacing-lg);
+    margin: var(--spacing-lg) 0;
+    font-style: italic;
+    color: var(--color-text-secondary);
+  }
+  
+  // Code blocks
+  pre {
+    background-color: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-md);
+    margin: var(--spacing-md) 0;
+    overflow-x: auto;
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-sm);
+  }
+  
+  // Inline code
+  code {
+    background-color: var(--color-background-secondary);
+    padding: 2px var(--spacing-xs);
+    border-radius: var(--border-radius-sm);
+    font-family: var(--font-family-mono);
+    font-size: 0.9em;
+  }
+  
+  // Images
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius-md);
+    margin: var(--spacing-md) 0;
+  }
+  
+  // Tables
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--spacing-lg) 0;
+    
+    th, td {
+      padding: var(--spacing-sm);
+      text-align: left;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    
+    th {
+      font-weight: var(--font-weight-semibold);
+      background-color: var(--color-background-secondary);
+    }
+  }
+  
+  // Horizontal rules
+  hr {
+    border: none;
+    border-top: 1px solid var(--color-border-light);
+    margin: var(--spacing-xl) 0;
+  }
+}
+
+.ds-article-actions {
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border-light);
+  margin-top: var(--spacing-lg);
+}
+
+.ds-article-sidebar {
+  // Sidebar will be positioned based on parent layout
+  padding: var(--spacing-lg);
+  background-color: var(--color-background-secondary);
+  border-radius: var(--border-radius-lg);
+  
+  // Responsive behavior
+  @media (min-width: 1025px) {
+    max-width: 300px;
+    min-width: 250px;
+  }
+}
+
+.ds-article-footer {
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border-light);
+  margin-top: var(--spacing-lg);
+  
+  // Footer typography
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+// Responsive layout adjustments
+@media (min-width: 1025px) {
+  // Side-by-side layout for larger screens with sidebar
+  .ds-article-layout--with-sidebar {
+    .ds-article-main {
+      display: flex;
+      gap: var(--spacing-xl);
+      
+      .ds-article-content {
+        flex: 1;
+      }
+    }
+  }
+}

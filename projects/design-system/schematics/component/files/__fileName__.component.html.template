@@ -1,0 +1,40 @@
+<!-- <%= classify(name) %> Component Template -->
+<div class="<%= dasherize(name) %>__content">
+<% if (componentType === 'basic') { %>
+  <!-- Basic component content -->
+  <ng-content></ng-content>
+<% } else if (componentType === 'form-control') { %>
+  <!-- Form control template -->
+  <label class="<%= dasherize(name) %>__label" *ngIf="label">
+    {{ label }}
+  </label>
+  
+  <div class="<%= dasherize(name) %>__field">
+    <ng-content></ng-content>
+  </div>
+  
+  <div class="<%= dasherize(name) %>__hint" *ngIf="hint">
+    {{ hint }}
+  </div>
+  
+  <div class="<%= dasherize(name) %>__error" *ngIf="error">
+    {{ error }}
+  </div>
+<% } else if (componentType === 'layout') { %>
+  <!-- Layout component template -->
+  <div class="<%= dasherize(name) %>__header" *ngIf="hasHeader">
+    <ng-content select="[slot=header]"></ng-content>
+  </div>
+  
+  <div class="<%= dasherize(name) %>__body">
+    <ng-content></ng-content>
+  </div>
+  
+  <div class="<%= dasherize(name) %>__footer" *ngIf="hasFooter">
+    <ng-content select="[slot=footer]"></ng-content>
+  </div>
+<% } else { %>
+  <!-- Default template -->
+  <ng-content></ng-content>
+<% } %>
+</div>

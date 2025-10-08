@@ -1,0 +1,77 @@
+/**
+ * Spacing Token SCSS Variables
+ * 
+ * Mirror of the TypeScript spacing tokens for use in SCSS.
+ */
+
+// CSS Custom Properties (available globally when included)
+:root {
+  // Base spacing scale
+  --spacing-xs: 0.25rem;    // 4px
+  --spacing-sm: 0.5rem;     // 8px
+  --spacing-md: 1rem;       // 16px
+  --spacing-lg: 1.5rem;     // 24px
+  --spacing-xl: 2rem;       // 32px
+  --spacing-xxl: 3rem;      // 48px
+  --spacing-xxxl: 4rem;     // 64px
+
+  // Component-specific spacing
+  --spacing-component-xs: 0.5rem;    // 8px
+  --spacing-component-sm: 0.75rem;   // 12px
+  --spacing-component-md: 1rem;      // 16px
+  --spacing-component-lg: 1.25rem;   // 20px
+  --spacing-component-xl: 1.5rem;    // 24px
+
+  // Layout spacing
+  --spacing-layout-xs: 1rem;     // 16px
+  --spacing-layout-sm: 1.5rem;   // 24px
+  --spacing-layout-md: 2rem;     // 32px
+  --spacing-layout-lg: 3rem;     // 48px
+  --spacing-layout-xl: 4rem;     // 64px
+
+  // Container padding
+  --spacing-container-xs: 1rem;    // 16px
+  --spacing-container-sm: 1.5rem;  // 24px
+  --spacing-container-md: 2rem;    // 32px
+  --spacing-container-lg: 3rem;    // 48px
+}
+
+// SCSS Variables (for calculations and mixins)
+$spacing-xs: 0.25rem;    // 4px
+$spacing-sm: 0.5rem;     // 8px
+$spacing-md: 1rem;       // 16px
+$spacing-lg: 1.5rem;     // 24px
+$spacing-xl: 2rem;       // 32px
+$spacing-xxl: 3rem;      // 48px
+$spacing-xxxl: 4rem;     // 64px
+
+// Component-specific spacing
+$spacing-component-xs: 0.5rem;    // 8px
+$spacing-component-sm: 0.75rem;   // 12px
+$spacing-component-md: 1rem;      // 16px
+$spacing-component-lg: 1.25rem;   // 20px
+$spacing-component-xl: 1.5rem;    // 24px
+
+// Layout spacing
+$spacing-layout-xs: 1rem;     // 16px
+$spacing-layout-sm: 1.5rem;   // 24px
+$spacing-layout-md: 2rem;     // 32px
+$spacing-layout-lg: 3rem;     // 48px
+$spacing-layout-xl: 4rem;     // 64px
+
+// Container padding
+$spacing-container-xs: 1rem;    // 16px
+$spacing-container-sm: 1.5rem;  // 24px
+$spacing-container-md: 2rem;    // 32px
+$spacing-container-lg: 3rem;    // 48px
+
+// Spacing utilities map for generating utilities
+$spacing-scale: (
+  'xs': $spacing-xs,
+  'sm': $spacing-sm,
+  'md': $spacing-md,
+  'lg': $spacing-lg,
+  'xl': $spacing-xl,
+  'xxl': $spacing-xxl,
+  'xxxl': $spacing-xxxl
+);

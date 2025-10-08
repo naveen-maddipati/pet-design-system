@@ -1,0 +1,113 @@
+/**
+ * Container Layout Component Styles
+ * 
+ * This demonstrates how to create flexible, responsive layout components
+ * using design tokens and CSS Grid/Flexbox.
+ */
+
+@import '../../styles/index';
+
+.ds-container {
+  // Base container styles
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  
+  // Container size variants using design system breakpoints
+  &--xs {
+    max-width: 480px;
+  }
+  
+  &--sm {
+    max-width: 640px;
+  }
+  
+  &--md {
+    max-width: 768px;
+  }
+  
+  &--lg {
+    max-width: 1024px;
+  }
+  
+  &--xl {
+    max-width: 1280px;
+  }
+  
+  &--2xl {
+    max-width: 1536px;
+  }
+  
+  &--full {
+    max-width: none;
+  }
+  
+  // Padding variants using design tokens
+  &--padding-none {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  
+  &--padding-xs {
+    padding-left: var(--spacing-4);
+    padding-right: var(--spacing-4);
+  }
+  
+  &--padding-sm {
+    padding-left: var(--spacing-6);
+    padding-right: var(--spacing-6);
+  }
+  
+  &--padding-md {
+    padding-left: var(--spacing-8);
+    padding-right: var(--spacing-8);
+  }
+  
+  &--padding-lg {
+    padding-left: var(--spacing-12);
+    padding-right: var(--spacing-12);
+  }
+  
+  &--padding-xl {
+    padding-left: var(--spacing-16);
+    padding-right: var(--spacing-16);
+  }
+  
+  // Modifier classes
+  &--centered {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  &--full-height {
+    min-height: 100vh;
+  }
+  
+  // Responsive padding adjustments
+  @media (max-width: 640px) {
+    &--padding-md {
+      padding-left: var(--spacing-4);
+      padding-right: var(--spacing-4);
+    }
+    
+    &--padding-lg {
+      padding-left: var(--spacing-6);
+      padding-right: var(--spacing-6);
+    }
+    
+    &--padding-xl {
+      padding-left: var(--spacing-8);
+      padding-right: var(--spacing-8);
+    }
+  }
+}
+
+/**
+ * DESIGN SYSTEM LEARNING NOTES:
+ * 
+ * 1. RESPONSIVE DESIGN: Container sizes map to design system breakpoints
+ * 2. DESIGN TOKENS: All spacing uses consistent design token values
+ * 3. COMPOSABILITY: This component can wrap any content
+ * 4. FLEXIBILITY: Multiple configuration options for different use cases
+ * 5. MOBILE-FIRST: Responsive adjustments for mobile devices
+ */

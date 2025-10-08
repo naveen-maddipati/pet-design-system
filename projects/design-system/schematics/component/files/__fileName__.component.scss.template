@@ -1,0 +1,103 @@
+/**
+ * <%= classify(name) %> Component Styles
+ * 
+ * This file demonstrates design token usage and systematic styling.
+ * All values should come from design tokens for consistency.
+ */
+
+@import '../../../tokens/index';
+
+.<%= dasherize(name) %> {
+  // Base component styles using design tokens
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  
+  // Use semantic spacing
+  padding: var(--spacing-4);
+  border-radius: var(--border-radius-base);
+  
+  // Transition for smooth interactions
+  transition: all 0.2s ease-in-out;
+  
+  // Focus styles for accessibility
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  
+  // Disabled state
+  &--disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  
+  // Variant styles
+<%= generateVariantClasses() %>
+  
+  // Size styles  
+<%= generateSizeClasses() %>
+  
+  // Component parts
+  &__content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+<% if (componentType === 'form-control') { %>
+  
+  &__label {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-1);
+    display: block;
+  }
+  
+  &__field {
+    position: relative;
+  }
+  
+  &__hint {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-top: var(--spacing-1);
+  }
+  
+  &__error {
+    font-size: var(--font-size-sm);
+    color: var(--color-error);
+    margin-top: var(--spacing-1);
+  }
+<% } else if (componentType === 'layout') { %>
+  
+  &__header {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--spacing-4);
+    margin-bottom: var(--spacing-4);
+  }
+  
+  &__body {
+    flex: 1;
+  }
+  
+  &__footer {
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--spacing-4);
+    margin-top: var(--spacing-4);
+  }
+<% } %>
+}
+
+// Responsive styles using design system breakpoints
+@media (min-width: 768px) {
+  .<%= dasherize(name) %> {
+    // Tablet and desktop specific styles
+  }
+}
+
+@media (min-width: 1024px) {
+  .<%= dasherize(name) %> {
+    // Desktop specific styles
+  }
+}

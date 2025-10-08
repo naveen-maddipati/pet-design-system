@@ -1,0 +1,127 @@
+/**
+ * Color Token SCSS Variables
+ * 
+ * Mirror of the TypeScript color tokens for use in SCSS.
+ */
+
+// CSS Custom Properties (available globally when included)
+:root {
+  // Primary Colors
+  --color-primary-50: #fdf2f8;
+  --color-primary-100: #fce7f3;
+  --color-primary-200: #fbcfe8;
+  --color-primary-300: #f9a8d4;
+  --color-primary-400: #f472b6;
+  --color-primary-500: #ec4899;
+  --color-primary-600: #db2777;
+  --color-primary-700: #be185d;
+  --color-primary-800: #9d174d;
+  --color-primary-900: #831843;
+  --color-primary-950: #500724;
+
+  // Secondary Colors  
+  --color-secondary-50: #f8fafc;
+  --color-secondary-100: #f1f5f9;
+  --color-secondary-200: #e2e8f0;
+  --color-secondary-300: #cbd5e1;
+  --color-secondary-400: #94a3b8;
+  --color-secondary-500: #64748b;
+  --color-secondary-600: #475569;
+  --color-secondary-700: #334155;
+  --color-secondary-800: #1e293b;
+  --color-secondary-900: #0f172a;
+  --color-secondary-950: #020617;
+
+  // Semantic Colors
+  --color-success: #22c55e;
+  --color-warning: #eab308;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+
+  // Text Colors
+  --color-text-primary: #1e293b;
+  --color-text-secondary: #64748b;
+  --color-text-tertiary: #94a3b8;
+  --color-text-inverse: #ffffff;
+
+  // Background Colors
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f8fafc;
+  --color-background-tertiary: #f1f5f9;
+
+  // Border Colors
+  --color-border-light: #e2e8f0;
+  --color-border-medium: #cbd5e1;
+  --color-border-strong: #94a3b8;
+
+  // Surface Colors
+  --color-surface-elevated: #ffffff;
+  --color-surface-card: #ffffff;
+  --color-surface-overlay: rgba(0, 0, 0, 0.5);
+
+  // Interactive Colors
+  --color-interactive-hover: rgba(236, 72, 153, 0.1);
+  --color-interactive-active: rgba(236, 72, 153, 0.2);
+  --color-interactive-focus: rgba(236, 72, 153, 0.3);
+  --color-interactive-disabled: #e2e8f0;
+
+  // Aliases for primary/secondary usage
+  --color-primary: var(--color-primary-500);
+  --color-secondary: var(--color-secondary-500);
+}
+
+// SCSS Variables (for calculations and mixins)
+$color-primary-50: #fdf2f8;
+$color-primary-100: #fce7f3;
+$color-primary-200: #fbcfe8;
+$color-primary-300: #f9a8d4;
+$color-primary-400: #f472b6;
+$color-primary-500: #ec4899;
+$color-primary-600: #db2777;
+$color-primary-700: #be185d;
+$color-primary-800: #9d174d;
+$color-primary-900: #831843;
+$color-primary-950: #500724;
+
+$color-secondary-50: #f8fafc;
+$color-secondary-100: #f1f5f9;
+$color-secondary-200: #e2e8f0;
+$color-secondary-300: #cbd5e1;
+$color-secondary-400: #94a3b8;
+$color-secondary-500: #64748b;
+$color-secondary-600: #475569;
+$color-secondary-700: #334155;
+$color-secondary-800: #1e293b;
+$color-secondary-900: #0f172a;
+$color-secondary-950: #020617;
+
+$color-success: #22c55e;
+$color-warning: #eab308;
+$color-error: #ef4444;
+$color-info: #3b82f6;
+
+$color-text-primary: #1e293b;
+$color-text-secondary: #64748b;
+$color-text-tertiary: #94a3b8;
+$color-text-inverse: #ffffff;
+
+$color-background-primary: #ffffff;
+$color-background-secondary: #f8fafc;
+$color-background-tertiary: #f1f5f9;
+
+$color-border-light: #e2e8f0;
+$color-border-medium: #cbd5e1;
+$color-border-strong: #94a3b8;
+
+$color-surface-elevated: #ffffff;
+$color-surface-card: #ffffff;
+$color-surface-overlay: rgba(0, 0, 0, 0.5);
+
+$color-interactive-hover: rgba(236, 72, 153, 0.1);
+$color-interactive-active: rgba(236, 72, 153, 0.2);
+$color-interactive-focus: rgba(236, 72, 153, 0.3);
+$color-interactive-disabled: #e2e8f0;
+
+// Primary aliases
+$color-primary: $color-primary-500;
+$color-secondary: $color-secondary-500;

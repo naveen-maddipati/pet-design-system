@@ -14,12 +14,23 @@
 <!-- Hero Section -->
 <ds-container size="lg" padding="xl">
   <ds-stack gap="xl" align="center">
-    <div class="hero-content">
+    <div class="hero-content" [ngStyle]="getHeroStyles()">
       <h2 class="hero-title">Layout Plugin System</h2>
       <p class="hero-description">
         A comprehensive set of layout components built with Angular 19, design tokens, 
         and modern CSS. Create consistent, responsive layouts with composable primitives.
       </p>
+      
+      <!-- Design Token Live Demo -->
+      <div class="token-preview" *ngIf="tokens">
+        <h4>🎨 Design Tokens in Action</h4>
+        <ds-stack gap="sm">
+          <p><strong>Primary Color:</strong> <span [style.color]="tokens.colors.primary.main">{{ tokens.colors.primary.main }}</span></p>
+          <p><strong>Layout Spacing:</strong> {{ tokens.semanticSpacing.layout.lg }}</p>
+          <p><strong>Border Radius:</strong> {{ tokens.borderRadius.lg }}</p>
+          <p><strong>Typography:</strong> {{ tokens.fontSizes.lg }}</p>
+        </ds-stack>
+      </div>
     </div>
     
     <ds-stack direction="horizontal" gap="lg" class="hero-buttons">
@@ -33,6 +44,152 @@
 <ds-container size="xl" padding="lg">
   <ds-stack gap="xxl">
     
+    <!-- Design Tokens Showcase -->
+    <section>
+      <h3 class="section-title">Design Tokens Showcase</h3>
+      <p class="section-description">Live demonstration of design tokens in action</p>
+      
+      <ds-grid [columns]="1" [columnsMd]="2" [columnsLg]="3" gap="lg">
+        
+        <!-- Color Tokens -->
+        <div class="token-demo-card">
+          <h4>Color System</h4>
+          <ds-stack gap="sm">
+            <div class="color-swatch" 
+                 [style.background-color]="tokens.colors.primary.main"
+                 [style.color]="tokens.colors.primary.contrast">
+              Primary: {{ tokens.colors.primary.main }}
+            </div>
+            <div class="color-swatch" 
+                 [style.background-color]="tokens.colors.secondary.main"
+                 [style.color]="tokens.colors.secondary.contrast">
+              Secondary: {{ tokens.colors.secondary.main }}
+            </div>
+            <div class="color-swatch" 
+                 [style.background-color]="tokens.colors.success.main"
+                 [style.color]="tokens.colors.success.contrast">
+              Success: {{ tokens.colors.success.main }}
+            </div>
+            <div class="color-swatch" 
+                 [style.background-color]="tokens.colors.error.main"
+                 [style.color]="tokens.colors.error.contrast">
+              Error: {{ tokens.colors.error.main }}
+            </div>
+          </ds-stack>
+        </div>
+        
+        <!-- Spacing Tokens -->
+        <div class="token-demo-card">
+          <h4>Spacing Scale</h4>
+          <ds-stack gap="xs">
+            <div class="spacing-demo" [style.padding]="tokens.spacing[2]">
+              <div class="spacing-visual" [style.width]="tokens.spacing[2]"></div>
+              <span>2: {{ tokens.spacing[2] }}</span>
+            </div>
+            <div class="spacing-demo" [style.padding]="tokens.spacing[4]">
+              <div class="spacing-visual" [style.width]="tokens.spacing[4]"></div>
+              <span>4: {{ tokens.spacing[4] }}</span>
+            </div>
+            <div class="spacing-demo" [style.padding]="tokens.spacing[8]">
+              <div class="spacing-visual" [style.width]="tokens.spacing[8]"></div>
+              <span>8: {{ tokens.spacing[8] }}</span>
+            </div>
+            <div class="spacing-demo" [style.padding]="tokens.spacing[16]">
+              <div class="spacing-visual" [style.width]="tokens.spacing[16]"></div>
+              <span>16: {{ tokens.spacing[16] }}</span>
+            </div>
+          </ds-stack>
+        </div>
+        
+        <!-- Typography Tokens -->
+        <div class="token-demo-card">
+          <h4>Typography Scale</h4>
+          <ds-stack gap="sm">
+            <p [style.font-size]="tokens.fontSizes.sm" [style.font-weight]="tokens.fontWeights.regular">
+              Small ({{ tokens.fontSizes.sm }})
+            </p>
+            <p [style.font-size]="tokens.fontSizes.base" [style.font-weight]="tokens.fontWeights.medium">
+              Base ({{ tokens.fontSizes.base }})
+            </p>
+            <p [style.font-size]="tokens.fontSizes.lg" [style.font-weight]="tokens.fontWeights.semibold">
+              Large ({{ tokens.fontSizes.lg }})
+            </p>
+            <p [style.font-size]="tokens.fontSizes.xl" [style.font-weight]="tokens.fontWeights.bold">
+              XL ({{ tokens.fontSizes.xl }})
+            </p>
+          </ds-stack>
+        </div>
+        
+        <!-- Border Radius Tokens -->
+        <div class="token-demo-card">
+          <h4>Border Radius</h4>
+          <ds-stack gap="sm">
+            <div class="radius-demo" [style.border-radius]="tokens.borderRadius.sm">
+              SM: {{ tokens.borderRadius.sm }}
+            </div>
+            <div class="radius-demo" [style.border-radius]="tokens.borderRadius.md">
+              MD: {{ tokens.borderRadius.md }}
+            </div>
+            <div class="radius-demo" [style.border-radius]="tokens.borderRadius.lg">
+              LG: {{ tokens.borderRadius.lg }}
+            </div>
+            <div class="radius-demo" [style.border-radius]="tokens.borderRadius.xl">
+              XL: {{ tokens.borderRadius.xl }}
+            </div>
+          </ds-stack>
+        </div>
+        
+        <!-- Semantic Spacing -->
+        <div class="token-demo-card">
+          <h4>Semantic Spacing</h4>
+          <ds-stack gap="sm">
+            <div class="semantic-demo">
+              <strong>Component:</strong>
+              <ds-stack direction="horizontal" gap="xs">
+                <span class="semantic-item" [style.padding]="tokens.semanticSpacing.component.xs">XS</span>
+                <span class="semantic-item" [style.padding]="tokens.semanticSpacing.component.sm">SM</span>
+                <span class="semantic-item" [style.padding]="tokens.semanticSpacing.component.md">MD</span>
+                <span class="semantic-item" [style.padding]="tokens.semanticSpacing.component.lg">LG</span>
+              </ds-stack>
+            </div>
+            <div class="semantic-demo">
+              <strong>Layout:</strong>
+              <ds-stack direction="horizontal" gap="xs">
+                <span class="semantic-item" [style.padding]="tokens.semanticSpacing.layout.xs">XS</span>
+                <span class="semantic-item" [style.padding]="tokens.semanticSpacing.layout.sm">SM</span>
+                <span class="semantic-item" [style.padding]="tokens.semanticSpacing.layout.md">MD</span>
+                <span class="semantic-item" [style.padding]="tokens.semanticSpacing.layout.lg">LG</span>
+              </ds-stack>
+            </div>
+          </ds-stack>
+        </div>
+        
+        <!-- CSS Variables -->
+        <div class="token-demo-card">
+          <h4>CSS Variables Available</h4>
+          <ds-stack gap="xs">
+            <div class="css-var-demo">
+              <code>var(--color-primary)</code>
+              <div class="css-var-preview" style="background: var(--color-primary);"></div>
+            </div>
+            <div class="css-var-demo">
+              <code>var(--spacing-4)</code>
+              <div class="css-var-preview" style="width: var(--spacing-4); height: var(--spacing-4); background: var(--color-secondary);"></div>
+            </div>
+            <div class="css-var-demo">
+              <code>var(--font-size-lg)</code>
+              <span style="font-size: var(--font-size-lg);">Sample Text</span>
+            </div>
+            <div class="css-var-demo">
+              <code>var(--border-radius-lg)</code>
+              <div class="css-var-preview" style="border-radius: var(--border-radius-lg); background: var(--color-info);"></div>
+            </div>
+          </ds-stack>
+        </div>
+        
+      </ds-grid>
+    </section>
+
     <!-- Container Examples -->
     <section>
       <h3 class="section-title">Container Component</h3>
